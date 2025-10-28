@@ -1,65 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amritva Header</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amritva | Gallery</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: sans-serif;
+      font-family: "Poppins", sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    /* ---------------- HEADER ---------------- */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 15px 40px;
-      background: rgb(0,87,135);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      background: rgb(0, 87, 135);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       width: 100%;
       position: fixed;
       top: 0;
-      height: 80px;
-      z-index: 1000;
-      
+      z-index: 999;
     }
 
     .logo-section {
       display: flex;
       align-items: center;
+      gap: 10px;
     }
 
     .logo-section img {
-      width: 50px;
-      height: 50px;
-      margin-right: 12px;
-      
+      width: 55px;
+      height: 55px;
+      object-fit: cover;
     }
 
     .logo-text h1 {
-      font-size: 22px;
       color: white;
+      font-size: 24px;
+      margin-bottom: 2px;
     }
 
     .logo-text p {
-      font-size: 13px;
       color: white;
-      margin-top: 2px;
+      font-size: 13px;
+      margin: 0;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 28px;
     }
 
     nav a {
+      color: white;
       text-decoration: none;
-      color: #f1f3f5;
       font-weight: 500;
       transition: 0.3s;
     }
@@ -68,45 +73,72 @@
       color: black;
     }
 
-    .get-started {
+    .btn {
       padding: 8px 18px;
-      background: #483ac7;
-      color: #fff;
-      border: none;
+      background: rgb(0, 126, 195);
+      color: white;
       border-radius: 20px;
-      cursor: pointer;
+      text-decoration: none;
       font-weight: 600;
       transition: 0.3s;
     }
 
-    .get-started:hover {
+    .btn:hover {
       background: #004d40;
     }
-    .btn{
-      padding: 8px 18px;
-      background: rgb(0,126,195);
-      color: #fff;
-      text-decoration: none;
-      border: none;
-      border-radius: 20px;
+
+    /* Mobile menu icon */
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      color: white;
       cursor: pointer;
-      font-weight: 600;
-      transition: 0.3s;
     }
-   
+
+    /* ---------------- HERO SECTION ---------------- */
+    .gallery-hero {
+      text-align: center;
+      padding: 7rem 2rem 3rem;
+      margin-top: 70px;
+      background-color: #e5f6ff;
+    }
+
+    .gallery-hero h1 {
+      font-size: 60px;
+      color: #00324d;
+    }
+
+    .gallery-hero span {
+      color: rgb(0, 126, 195);
+    }
+
+    .gallery-hero p {
+      max-width: 600px;
+      margin: 1rem auto;
+      color: black;
+      font-size: 20px;
+    }
+
+    /* ---------------- GALLERY GRID ---------------- */
+    .gallery-grid-section {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding: 3rem 2rem;
+      background-color: #e5f6ff;
+    }
+
     .card {
       position: relative;
       overflow: hidden;
       border-radius: 12px;
-      background-color: rgb(229, 246, 255); 
-      
+      background-color: rgb(229, 246, 255);
+      transition: transform 0.3s;
     }
-
 
     .card img {
       width: 100%;
       display: block;
-     
     }
 
     .card .overlay {
@@ -129,430 +161,307 @@
     .card:hover .overlay {
       opacity: 1;
     }
+
     .card:hover {
-  transform: translateY(-8px);
-}
-
-
-
-    .gallery-grid-section{
-      display: grid;
-      grid-template-columns:repeat(3,1fr) ;
-      gap: 1rem;
-      padding: 5rem 2rem 2rem;
+      transform: translateY(-8px);
     }
-   .footer {
-  background: rgb(0,87,135); 
-  color: white;
-  padding: 40px 20px;
-}
 
+  /* FOOTER */
+.footer {
+  background: rgb(0,87,135);
+  color: white;
+  padding: 50px 30px 20px;
+}
 .footer-container {
-  max-width: 1200px;
-  margin: auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 30px;
+  max-width: 1200px;
+  margin: auto;
 }
-
-
-.footer-logo-text {
-  display: flex;
-  gap: 15px;
-  align-items: flex-start;
-}
-
-
-
-.footer-logo {
-  height: auto;
-  width: auto;
-  max-height: 60px; /* adjust this to match title-text height */
-  object-fit: contain;
-}
-
 .footer-box h3 {
   margin-bottom: 15px;
   font-size: 20px;
 }
-
 .footer-box ul {
   list-style: none;
   padding: 0;
 }
-
 .footer-box ul li {
   margin-bottom: 10px;
   cursor: pointer;
-  
 }
-.footer-box ul li:hover{
-  color: black;
-  transition: 0.3s ease;
-  
+.footer-box p {
+  margin: 8px 0;       /* line spacing between each info line */
+  line-height: 1.6;    /* makes it look neat and readable */
+}
+.footer-box i {
+  margin-right: 8px;   /* icons ke aur text ke beech spacing */
+}
+
+.footer-box ul li:hover {
+  color: #ffeb3b;
 }
 .footer a {
-  text-decoration: none;
+  text-decoration: none;    /* removes underline */
   color: white;
-  font-size: 16px;
   transition: 0.3s ease;
 }
-
-.footer-box p {
-  margin-bottom: 10px;
-  font-size: 18px;
- 
+.footer a:hover {
+  color: #ffeb3b;
+  text-decoration: none;    /* ensures underline doesn't reappear */
 }
-
-.footer-logo {
-  height: 50px;
-  width: auto;
-  object-fit: contain;
-  color: white;
-  /* margin-right: 10px; */
-}
- .footer-box > p{
-  margin-top: 20px;
-  color: #dcdcdc;
-  font-size: 18px;
-  line-height: 1.4;
-} 
-
-.logo-line {
+.footer-logo-text {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
 }
-.amritva-text{
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 0;
-  /* margin-bottom: 15px; */
+.footer-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
 }
-.amritva-text h2{
-  color: white;
-  font-size: 22px;
-  font-weight: bold;
-  margin: 0;
-  line-height: 1.2;
-}
-.amritva-text p {
-  color: white;
-  font-size: 14px;
-  margin: 3px 0 0 0 ;
-}
-
-.footer-box p:nth-of-type(2){
-  margin-top: 15px;
-}
-
-.footer-sub {
-  font-weight: 500;
-  font-size: 15px;
-  margin: 8px 0;
- 
-}
-
-
 .social-icons {
   display: flex;
-  gap: 10px;
-  font-size: 18px;
-  margin-top: 15px;
+  gap: 12px;
+  margin-top: 10px;
 }
-
 .social-icons a {
-  color:white;
+  color: white;
   font-size: 20px;
-  margin-right: 10px;
-  transition: 0.3s ;
-
+  transition: 0.3s;
 }
 
-.social-icons a:hover i.fa-facebook-f{
-  color: #1877f2;
-}
-.social-icons a:hover i.fa-twitter {
-  color: #1da1f2;
-}
-.social-icons a:hover i.fa-instagram{
-  color: #e1306c;
-}
-.social-icons a:hover i.fa-linkdein-in{
-  color: #0a66c2;
-}
+.social-icons a:hover i.fa-facebook-f { color: #1877f2; }
+    .social-icons a:hover i.fa-twitter { color: #1da1f2; }
+    .social-icons a:hover i.fa-instagram { color: #e1306c; }
+    .social-icons a:hover i.fa-linkedin-in { color: #0a66c2; }
 
-.social-icons i {
-  cursor: pointer;
-  transition: 0.3s ease;
+.social-icons a:hover {
+  color: #ffeb3b;
 }
-
-.social-icons i:hover {
-  color: #0a760c;
-}
-
-.footer-box i {
-  margin-right: 8px;
-}
- .footer-box i.fa-phone{
-  color: #007bff;
-}
-.footer-box i.fa-envelope{
-  color: #28a745;
-}
-.footer-box i.fas-map-marker-alt{
-  color: #71580d;
-}
-
- .footer-bottom-right a:hover{
-  color: #00cf;
-} 
-
-
-
 .footer-bottom {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  padding: 25px 0px 5px; /* left & right space */
-  /* border-top: 1px solid #1e2e36; */
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.3);
   font-size: 14px;
-   margin-top: 20px; 
-
-
-  
+  margin-top: 20px;
 }
-
-
-.footer-bottom-left {
-  margin-left: 10px;
-  color: #ccc;
-}
-
-.footer-bottom-right{
-  display: flex;
-  gap: 15px;
-  margin-right: 10px;
-}
-
 .footer-bottom-right a {
   color: white;
+  margin-left: 10px;
   text-decoration: none;
-  transition: 0.3s ease;
 }
-
-.footer-bottom-right a:hover{
-  color: #00cf;
-}
-
-
-
 .footer-bottom-right a:hover {
-  color: #00ccff;
+  color: #ffeb3b;
 }
+
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media (max-width: 991px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        background: rgb(0, 87, 135);
+        width: 100%;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        padding: 20px 0;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .gallery-grid-section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid-section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-hero h1 {
+        font-size: 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid-section {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-hero h1 {
+        font-size: 30px;
+      }
+
+      .gallery-hero p {
+        font-size: 16px;
+      }
+
+      nav a {
+        font-size: 14px;
+      }
+
+      .footer-container {
+        text-align: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
   </style>
 </head>
 <body>
-
   <header>
     <div class="logo-section">
-      <img src="https://static.vecteezy.com/system/resources/thumbnails/007/619/554/small/water-drop-nature-leaf-logo-design-template-vector.jpg" alt="Water Logo"> 
+      <img src="https://static.vecteezy.com/system/resources/thumbnails/007/619/554/small/water-drop-nature-leaf-logo-design-template-vector.jpg" alt="Logo" />
       <div class="logo-text">
         <h1>Amritva</h1>
-        <p>Packed Drinking Water</p>
+        <p>Packaged Drinking Water</p>
       </div>
     </div>
 
+    <i class="fa-solid fa-bars menu-toggle" onclick="toggleMenu()"></i>
+
     <nav>
-      <a href="http://127.0.0.1:5502/project%20amritva%20.html">Home</a>
+      <a href="http://127.0.0.1:5502/index.html">Home</a>
       <a href="http://127.0.0.1:5502/About.html">About Us</a>
-      <a href="http://127.0.0.1:5502/Gallery.html">Gallery</a>
-      <a href="http://127.0.0.1:5502/our%20process.html">Our Process</a>
-      <a href="http://127.0.0.1:5502/project%20amritva%20.html#contact">Contact</a>
-      <a href="http://127.0.0.1:5502/project%20amritva%20.html#get-started" class="btn">Get Started</a>
+    <a href="http://127.0.0.1:5502/Gallery.html">Gallery</a>
+    <a href="http://127.0.0.1:5502/our%20process.html">Our Process</a>
+      <a href="http://127.0.0.1:5502/index.html#contact">Contact</a>
+      <a href="http://127.0.0.1:5502/index.html#get-started" class="btn">Get Started</a>
     </nav>
   </header>
 
-  
-  
-  <section style="text-align: center; padding: 2rem;  margin-top: 80px; background-color: #e5f6ff;">
-    <!-- <div style="
-      width: 100px;
-      height: 100px;
-      /* background-color: blue; */
-      background-color: rgb(0, 50, 77);
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto 1rem;
-     
-    ">
-      <i class="fas fa-camera" style="color: white; font-size: 2rem;"></i>
-    </div> -->
-
-    
-    <h1 style="font-size: 70px; color: #00324d;">
-      Our <span style="color: rgb(0,126,195); font-size: 70px;">Design Gallery</span>
-    </h1>
-
-    
-    <p style="max-width: 600px; margin: 1rem auto; color:black;font-size: 22px;">
-      Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quidem. Lorem ipsum dolor sit amet.
+  <section class="gallery-hero">
+    <h1>Our <span>Design Gallery</span></h1>
+    <p>
+      Discover our premium water packaging designs — pure, elegant, and refreshing. Crafted for quality and sustainability.
     </p>
   </section>
 
-  
-  <section style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding:  3rem 2rem 2rem;background-color: #e5f6ff; ">
-    
+  <section class="gallery-grid-section">
     <div class="card">
-      <img src="bottle.jpg" alt="Gallery Image">
-      <div class="overlay">
-        <p>Clear glass water bottle with floral logo</p>
-      </div>
+      <img src="bottle.jpg" alt="Bottle 1" />
+      <div class="overlay"><p>Clear glass water bottle with floral logo</p></div>
     </div>
-
     <div class="card">
-      <img src="bottle.jpg" alt="Gallery Image">
-      <div class="overlay">
-        <p>Clear glass water bottle with floral logo</p>
-      </div>
+      <img src="bottle.jpg" alt="Bottle 2" />
+      <div class="overlay"><p>Elegant transparent bottle with minimalistic label</p></div>
     </div>
-
     <div class="card">
-      <img src="bottle.jpg" alt="Gallery Image">
-      <div class="overlay">
-        <p>Clear glass water bottle with floral logo</p>
-      </div>
+      <img src="bottle.jpg" alt="Bottle 3" />
+      <div class="overlay"><p>Classic Amritva design with eco-label</p></div>
     </div>
-
     <div class="card">
-      <img src="bottle.jpg" alt="Gallery Image">
-      <div class="overlay">
-        <p>Clear glass water bottle with floral logo</p>
-      </div>
+      <img src="bottle.jpg" alt="Bottle 4" />
+      <div class="overlay"><p>Nature-inspired blue drop design</p></div>
     </div>
-
     <div class="card">
-      <img src="bottle.jpg" alt="Gallery Image">
-      <div class="overlay">
-        <p>Clear glass water bottle with floral logo</p>
-      </div>
+      <img src="bottle.jpg" alt="Bottle 5" />
+      <div class="overlay"><p>Crystal series packaging with matte finish</p></div>
     </div>
-
     <div class="card">
-      <img src="bottle.jpg" alt="Gallery Image">
-      <div class="overlay">
-        <p>Clear glass water bottle with floral logo</p>
-      </div>
+      <img src="bottle.jpg" alt="Bottle 6" />
+      <div class="overlay"><p>Modern look with minimalist typography</p></div>
     </div>
-
     <div class="card">
-      <img src="bottle.jpg" alt="Gallery Image">
-      <div class="overlay">
-        <p>Clear glass water bottle with floral logo</p>
-      </div>
+      <img src="bottle.jpg" alt="Bottle 7" />
+      <div class="overlay"><p>Compact travel-size Amritva bottle</p></div>
     </div>
-
     <div class="card">
-      <img src="bottle.jpg" alt="Gallery Image">
-      <div class="overlay">
-        <p>Clear glass water bottle with floral logo</p>
-      </div>
+      <img src="bottle.jpg" alt="Bottle 7" />
+      <div class="overlay"><p>Compact travel-size Amritva bottle</p></div>
     </div>
-    
-
     <div class="card">
-      <img src="bottle.jpg" alt="Gallery Image">
-      <div class="overlay">
-        <p>Clear glass water bottle with floral logo</p>
-      </div>
+      <img src="bottle.jpg" alt="Bottle 8" />
+      <div class="overlay"><p>Luxury edition: gold-accented logo</p></div>
     </div>
- 
+    <div class="card">
+      <img src="bottle.jpg" alt="Bottle 9" />
+      <div class="overlay"><p>Classic Amritva design with green leaf motif</p></div>
+    </div>
   </section>
 
-
   <footer class="footer">
-  <div class="footer-container">
-    
-    
-     <div class="footer-box">
-      <div class=" footer-logo-text">
-        <img src="https://static.vecteezy.com/system/resources/thumbnails/007/619/554/small/water-drop-nature-leaf-logo-design-template-vector.jpg" alt="Logo" class="footer-logo">
-        <div class="amritva-text">
-        <h2>Amritva</h2>
-        <p>Packaged Drinking Water</p>
+    <div class="footer-container">
+      <div class="footer-box">
+        <div class="footer-logo-text">
+          <img src="https://static.vecteezy.com/system/resources/thumbnails/007/619/554/small/water-drop-nature-leaf-logo-design-template-vector.jpg" alt="Logo" class="footer-logo" />
+          <div class="amritva-text">
+            <h2>Amritva</h2>
+            <p>Packaged Drinking Water</p>
+          </div>
+        </div>
+        <p>Amritva is dedicated to delivering clean, safe, and refreshing drinking water for every occasion.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
         </div>
       </div>
-      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nobis, illo.</p>
-      <div class="social-icons">
-        <a href="#"><i class="fab fa-facebook-f"></i></a>
-        <a href="#"><i class="fab fa-twitter"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a>
-        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+      <div class="footer-box">
+        <h3>Quick Links</h3>
+        <ul>
+          <a href="project amritva.html"><li>Home</li></a>
+          <a href="About.html"><li>About Us</li></a>
+          <a href="Gallery.html"><li>Gallery</li></a>
+          <a href="our process.html"><li>Our Process</li></a>
+          <a href="project amritva.html#choose"><li>Benefits</li></a>
+          <a href="project amritva.html#get-started"><li>Contact Us</li></a>
+        </ul>
+      </div>
+
+      <div class="footer-box">
+        <h3>Services</h3>
+        <ul>
+          <li>Custom Design</li>
+          <li>Logo Printing</li>
+          <li>Bulk Orders</li>
+          <li>Fast Delivery</li>
+          <li>Quality Assurance</li>
+        </ul>
+      </div>
+
+      <div class="footer-box">
+        <h3>Contact Info</h3>
+        <p><i class="fas fa-phone"></i> +91 3849 757 9990</p>
+        <p><i class="fas fa-envelope"></i> info@amritva.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Business Ave, Suite 100,<br />New York, NY 10001</p>
       </div>
     </div>
 
-    
-    <div class="footer-box">
-      <h3>Quick Links</h3>
-      <ul>
-        <a href="http://127.0.0.1:5500/project%20amritva%20.html"><li>Home</li></a>
-        <a href="http://127.0.0.1:5500/About.html"><li>About Us</li></a>
-        <a href="http://127.0.0.1:5500/Gallery.html"><li>Gallery</li></a>
-       <a href="http://127.0.0.1:5500/our%20process.html"><li>Our Process</li></a>
-        <a href="http://127.0.0.1:5500/project%20amritva%20.html#choose"><li>Benefits</li></a>
-        <a href="http://127.0.0.1:5500/project%20amritva%20.html#get-started"><li>Contact Us</li></a>
-      </ul>
+    <div class="footer-bottom">
+      <div>&copy; 2025 Amritva. All Rights Reserved.</div>
+      <div class="footer-bottom-right">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
     </div>
+  </footer>
 
-    
-    <div class="footer-box">
-      <h3>Services</h3>
-      <ul>
-        <li>Custom Design</li>
-        <li>Logo Printing</li>
-        <li>Bulk Orders</li>
-        <li>Fast Delivery</li>
-        <li>Quality Assurance</li>
-      </ul>
-    </div>
-
-    
-    <div class="footer-box">
-      <h3>Contact Info</h3>
-      <p><i class="fas fa-phone"></i> +91384975799900</p>
-      <p><i class="fas fa-envelope"></i>aayushkumar@gmail.com</p>
-      <p><i class="fas fa-map-marker-alt"></i> 123 Business Ave <br>
-Suite 100 <br>
-New York, NY 10001</p>
-    </div>
-
-    </div> 
-
-
-<div class="footer-bottom">
-  <div class="footer-bottom-left">
-    &copy; 2025 Amritva. All Rights Reserved.
-  </div>
-  <div class="footer-bottom-right">
-    <a href="#">Privacy Policy</a>
-    <a href="#">Terms of Service</a>
-    <a href="#">Cookie Policy</a>
-  </div>
-</div>
-
-</footer>
-
-  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <script>
+    function toggleMenu() {
+      document.querySelector("nav").classList.toggle("active");
+    }
+  </script>
 </body>
-</html> 
- 
- 
- 
- 
- 
- 
- 
-  
+</html>
